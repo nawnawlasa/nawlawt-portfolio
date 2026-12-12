@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Portfolio of Naw Lawt — Education Practitioner and Social Worker building a career in digital transformation in Bern, Switzerland." />
+  <link rel="icon" href="data:," />
+  <title>Naw Lawt — Portfolio</title>
+
+  <!-- Fonts: a serif for headings, a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       COLOURS
+       Change a colour here and it changes everywhere on the page.
+       ============================================================ */
+    :root {
+      --navy: #123a4a;        /* main colour: header and headings */
+      --teal: #0e7c7b;        /* accent colour: links and buttons */
+      --amber: #e8a33d;       /* small highlights */
+      --bg: #f4f7f7;          /* page background */
+      --card: #ffffff;        /* section background */
+      --text: #1d2b30;        /* main text */
+      --muted: #5b6d72;       /* softer text */
+      --line: #d9e4e4;        /* borders */
+      --soft: #e7f1f0;        /* light teal background */
+    }
+    /* Dark mode: same page, darker colours, when the phone is in dark mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --navy: #0d2a36;
+        --teal: #3bbdbb;
+        --amber: #f0b45a;
+        --bg: #0e1a1e;
+        --card: #16262b;
+        --text: #edf4f4;
+        --muted: #a8bcbf;
+        --line: #2a3f45;
+        --soft: #1b3338;
+      }
+    }
+
+    /* Basic reset so sizes behave the same in every browser */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: "Libre Franklin", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      /* Space for the phone's bottom bar */
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; }
+    a { color: var(--teal); }
+    button, a.btn, nav a { min-height: 40px; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Top navigation ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--navy); color: #fff;
+    }
+    nav .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; }
+    .logo span {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 10px; background: var(--amber); color: #123a4a; font-size: 15px;
+    }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #dcebee; text-decoration: none; font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 8px;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+    /* ---------- Header / hero ---------- */
+    header {
+      background:
+        radial-gradient(560px 300px at 88% -60px, rgba(232,163,61,.35), transparent 65%),
+        radial-gradient(700px 380px at -10% 120%, rgba(14,124,123,.55), transparent 60%),
+        var(--navy);
+      color: #fff; padding: 56px 0 64px;
+    }
+    .hello {
+      display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--amber); margin: 0 0 14px;
+    }
+    header h1 { font-size: clamp(44px, 9vw, 76px); margin: 0 0 14px; }
+    .tagline { font-size: clamp(18px, 3.4vw, 24px); line-height: 1.45; max-width: 720px; margin: 0 0 28px; color: #e6f0f1; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      text-decoration: none; border: 2px solid transparent; cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-amber { background: var(--amber); color: #123a4a; }
+    .btn-amber:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-outline:hover { border-color: #fff; }
+
+    /* Quick facts under the header */
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; margin-top: -34px; position: relative;
+    }
+    .fact { background: var(--card); padding: 18px 16px; text-align: center; }
+    .fact strong { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 26px; color: var(--teal); }
+    .fact span { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* ---------- Sections ---------- */
+    main { padding: 44px 0 8px; }
+    section { margin-bottom: 52px; scroll-margin-top: 84px; }
+    .section-label {
+      font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--teal); margin: 0 0 6px;
+    }
+    section h2 { font-size: clamp(28px, 5vw, 38px); margin: 0 0 18px; }
+    .lead { font-size: 18px; max-width: 760px; margin: 0; }
+    .lead + .lead { margin-top: 14px; }
+
+    /* ---------- Experience timeline ---------- */
+    .job {
+      display: grid; grid-template-columns: 150px 1fr; gap: 24px;
+      padding: 26px 0; border-top: 1px solid var(--line);
+    }
+    .job:last-child { border-bottom: 1px solid var(--line); }
+    .job .when { font-weight: 800; color: var(--teal); font-size: 15px; padding-top: 4px; }
+    .job .when span { display: block; font-weight: 600; color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .job h3 { font-size: 23px; margin: 0 0 4px; }
+    .job .org { font-weight: 700; color: var(--muted); margin: 0 0 12px; }
+    .job ul { margin: 0; padding-left: 20px; }
+    .job li { margin-bottom: 7px; }
+    .job li::marker { color: var(--amber); }
+
+    /* ---------- Skills ---------- */
+    .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .skill-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .skill-box h3 { font-size: 21px; margin: 0 0 6px; }
+    .skill-box p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .chips li {
+      background: var(--soft); color: var(--text); font-size: 14px; font-weight: 600;
+      padding: 7px 13px; border-radius: 999px;
+    }
+    .chips li.new { background: var(--amber); color: #123a4a; }
+    .cert-note {
+      margin-top: 18px; background: var(--soft); border-radius: 14px; padding: 18px 22px; font-size: 15px;
+    }
+    .cert-note strong { color: var(--teal); }
+
+    /* ---------- Education & languages ---------- */
+    .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+    .edu { list-style: none; margin: 0; padding: 0; }
+    .edu li { padding: 16px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+    .edu li:last-child { border-bottom: 1px solid var(--line); }
+    .edu strong { display: block; font-size: 16px; }
+    .edu span { color: var(--muted); font-size: 14px; }
+    .edu .year { font-weight: 800; color: var(--teal); white-space: nowrap; }
+    .lang { margin-bottom: 18px; }
+    .lang-row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+    .lang-row span { color: var(--muted); font-weight: 600; font-size: 14px; }
+    .bar { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 999px; background: var(--teal); }
+    .bar i.amber { background: var(--amber); }
+
+    /* ---------- Projects ---------- */
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project { border-radius: 18px; padding: 28px; }
+    .project-live { background: var(--navy); color: #fff; }
+    .project-soon { background: var(--card); border: 2px dashed var(--line); color: var(--muted); }
+    .project .tag {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .project-live .tag { background: var(--amber); color: #123a4a; }
+    .project-soon .tag { background: var(--soft); color: var(--muted); }
+    .project h3 { font-size: 25px; margin: 0 0 10px; }
+    .project p { margin: 0 0 16px; }
+    .project-live p { color: #d7e6e8; }
+    .tech { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .project-live .tech { color: var(--amber); }
+
+    /* ---------- Goal (the interactive part) ---------- */
+    .goal {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 34px 28px; text-align: center;
+    }
+    .goal h2 { margin-bottom: 10px; }
+    .goal p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { filter: brightness(1.08); }
+    #goal-message {
+      max-width: 640px; margin: 26px auto 0; font-family: "Source Serif 4", Georgia, serif;
+      font-size: clamp(20px, 4vw, 26px); line-height: 1.45; color: var(--text);
+      /* Hidden until the button is clicked (see the script at the bottom) */
+      opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease;
+      min-height: 0;
+    }
+    #goal-message.show { opacity: 1; transform: none; }
+    #goal-message .highlight { color: var(--teal); font-weight: 700; }
+
+    /* ---------- Contact & footer ---------- */
+    .contact {
+      background: var(--navy); color: #fff; border-radius: 18px; padding: 38px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .contact h2 { margin: 0 0 8px; color: #fff; }
+    .contact p { margin: 0; color: #d7e6e8; }
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 10px 20px 44px; }
+    footer strong { color: var(--text); }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 720px) {
+      header { padding: 40px 0 56px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .skill-grid, .project-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links a { padding: 6px 7px; font-size: 13px; }
+      .goal, .contact { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav>
+    <div class="wrap">
+      <div class="logo"><span aria-hidden="true">NL</span> Naw Lawt</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="wrap">
+      <p class="hello">Hello, I am</p>
+      <h1>Naw Lawt</h1>
+      <p class="tagline">Education Practitioner &amp; Social Worker — building a career in digital transformation in Bern, Switzerland</p>
+      <div class="hero-buttons">
+        <a class="btn btn-amber" href="#experience">See my experience</a>
+        <a class="btn btn-outline" href="#goal">My goal ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Quick facts -->
+    <div class="facts" aria-label="Quick facts">
+      <div class="fact"><strong>5+ years</strong><span>humanitarian coordination</span></div>
+      <div class="fact"><strong>MSSW</strong><span>Master of Social Work</span></div>
+      <div class="fact"><strong>2026</strong><span>first coding certificates</span></div>
+      <div class="fact"><strong>Bern</strong><span>based in Switzerland</span></div>
+    </div>
+
+    <main>
+      <!-- ===== About ===== -->
+      <section id="about">
+        <p class="section-label">About me</p>
+        <h2>From education work in Myanmar to digital tools in Bern</h2>
+        <p class="lead">
+          I am an Education Practitioner and Social Worker from Myanmar, now living in Bern.
+          For over five years I coordinated education programmes in difficult places, working
+          with UN agencies, NGOs and local authorities, and turning field data into clear
+          reports that helped people make good decisions.
+        </p>
+        <p class="lead">
+          Now I am learning programming and AI-assisted digital tools. I want to use technology
+          to help organisations work faster and better — and to build a new career here in
+          Switzerland.
+        </p>
+      </section>
+
+      <!-- ===== Experience ===== -->
+      <section id="experience">
+        <p class="section-label">Work experience</p>
+        <h2>Where I have worked</h2>
+
+        <article class="job">
+          <div class="when">May 2022 – 2025<span>Kachin &amp; Northern Shan</span></div>
+          <div>
+            <h3>Subnational Education Cluster Coordinator</h3>
+            <p class="org">Finn Church Aid Myanmar · Education in Emergencies</p>
+            <ul>
+              <li>Coordinated education partners — UN agencies, international and local NGOs, local authorities and communities — for the humanitarian response.</li>
+              <li>Produced monthly and quarterly reports, and contributed data and analysis to national planning (HNO/HRP).</li>
+              <li>Facilitated capacity-building workshops and preparedness activities.</li>
+              <li>Supported strategy, performance monitoring and advocacy with the National Education Cluster Coordinator.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">2020 – 2022<span>Rakhine State</span></div>
+          <div>
+            <h3>Assistant Project Coordinator</h3>
+            <p class="org">Community and Family Services International (CFSI), Myanmar</p>
+            <ul>
+              <li>Supported daily project operations so work finished on time and within budget.</li>
+              <li>Planned budgets with finance teams and monitored expenditure.</li>
+              <li>Coordinated national NGOs, community organisations and local stakeholders; organised training and team meetings.</li>
+              <li>Drafted reports and gave technical guidance to the project team.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">2019 – 2020<span>Kachin</span></div>
+          <div>
+            <h3>Dean of Students</h3>
+            <p class="org">Naushawng Development Institute, Myanmar</p>
+            <ul>
+              <li>Taught 6 credits every week and was the main contact for parents and community members.</li>
+              <li>Supported students' education and welfare, and represented the school at meetings and events.</li>
+              <li>Supervised the Dorm Supervisor and was the focal person for the Alumni Association.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== Skills ===== -->
+      <section id="skills">
+        <p class="section-label">Skills</p>
+        <h2>What I bring — and what I am building</h2>
+        <div class="skill-grid">
+          <div class="skill-box">
+            <h3>Digital skills</h3>
+            <p>New skills I am learning now, step by step.</p>
+            <ul class="chips">
+              <li class="new">HTML &amp; CSS basics</li>
+              <li class="new">JavaScript fundamentals</li>
+              <li class="new">AI-assisted digital tools</li>
+              <li>Data collection</li>
+              <li>Reporting &amp; analysis</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Professional strengths</h3>
+            <p>Experience from five years of humanitarian work.</p>
+            <ul class="chips">
+              <li>Project management</li>
+              <li>Facilitation</li>
+              <li>Stakeholder engagement</li>
+              <li>Capacity building &amp; training</li>
+              <li>Report writing</li>
+              <li>Budget monitoring</li>
+              <li>Monitoring &amp; Evaluation</li>
+              <li>Teamwork with diverse partners</li>
+            </ul>
+          </div>
+        </div>
+        <p class="cert-note">
+          <strong>Certificates, April 2026 (Coursera):</strong>
+          “Coding the Static Restaurant Site” and “Introduction to JavaScript and Ajax:
+          Building Web Apps” — with the Meta Full Stack Developer Specialization in progress.
+        </p>
+      </section>
+
+      <!-- ===== Education & languages ===== -->
+      <section id="education">
+        <div class="two-col">
+          <div>
+            <p class="section-label">Education</p>
+            <h2>What I studied</h2>
+            <ul class="edu">
+              <li>
+                <div>
+                  <strong>Master of Science in Social Work (MSSW)</strong>
+                  <span>Asian Social Institute, Manila, Philippines</span>
+                </div>
+                <span class="year">2019</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Bachelor of Science in Social Work</strong>
+                  <span>Asian Social Institute, Philippines</span>
+                </div>
+                <span class="year">2017</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="section-label">Languages</p>
+            <h2>Languages I speak</h2>
+            <div class="lang">
+              <div class="lang-row">English <span>fluent</span></div>
+              <div class="bar" role="img" aria-label="English: fluent"><i style="width:100%"></i></div>
+            </div>
+            <div class="lang">
+              <div class="lang-row">Burmese <span>fluent</span></div>
+              <div class="bar" role="img" aria-label="Burmese: fluent"><i style="width:100%"></i></div>
+            </div>
+            <div class="lang">
+              <div class="lang-row">German <span>A1 — learning</span></div>
+              <div class="bar" role="img" aria-label="German: A1, learning"><i class="amber" style="width:25%"></i></div>
+            </div>
+            <p style="color:var(--muted); font-size:15px; margin:0;">
+              I passed the telc Deutsch A1 exam and I am still learning German — a little
+              more every week.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Projects ===== -->
+      <section id="projects">
+        <p class="section-label">Projects</p>
+        <h2>Things I am building</h2>
+        <div class="project-grid">
+          <article class="project project-live">
+            <span class="tag">Project 1 · Live</span>
+            <h3>This portfolio page</h3>
+            <p>My first web project: a one-page portfolio about my experience, skills and goal — designed and built as I learn to code.</p>
+            <span class="tech">HTML · CSS · JavaScript</span>
+          </article>
+          <article class="project project-soon">
+            <span class="tag">Project 2 · Coming soon</span>
+            <h3>Next project</h3>
+            <p>A second small project is on the way, as my JavaScript skills grow. Watch this space.</p>
+            <span class="tech">In progress…</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Goal: click the button to reveal it ===== -->
+      <section id="goal">
+        <div class="goal">
+          <p class="section-label">My goal</p>
+          <h2>Where I want to go next</h2>
+          <p>Curious about my next step? Click the button.</p>
+          <button class="btn btn-teal" id="goal-button" type="button" aria-expanded="false" aria-controls="goal-message">
+            Show my goal
+          </button>
+          <p id="goal-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section id="contact">
+        <div class="contact">
+          <div>
+            <h2>Let's connect</h2>
+            <p>Bern, Switzerland</p>
+          </div>
+          <a class="btn btn-amber" href="https://linkedin.com/in/nawlawt" target="_blank" rel="noopener">
+            LinkedIn · linkedin.com/in/nawlawt ↗
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <strong>Naw Lawt</strong> · Bern, Switzerland<br />
+    Built with HTML, CSS and JavaScript — Project 1
+  </footer>
+
+  <script>
+    // ==========================================================
+    // Interactive part: when the button is clicked, show the
+    // goal message. Click again to hide it.
+    // ==========================================================
+    var button = document.getElementById("goal-button");
+    var message = document.getElementById("goal-message");
+
+    button.addEventListener("click", function () {
+      var isOpen = message.classList.contains("show");
+
+      if (isOpen) {
+        // Hide the message again
+        message.classList.remove("show");
+        message.innerHTML = "";
+        button.textContent = "Show my goal";
+        button.setAttribute("aria-expanded", "false");
+      } else {
+        // Show the message
+        message.innerHTML =
+          "My goal is to join <span class=\"highlight\">Powercoders Talent Bridge (Spring 2027)</span> " +
+          "and become a <span class=\"highlight\">Digital Change Agent</span> — " +
+          "using technology to help organisations and communities in Switzerland.";
+        message.classList.add("show");
+        button.textContent = "Hide my goal";
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  </script>
+</body>
+</html>
